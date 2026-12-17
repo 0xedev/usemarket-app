@@ -25,7 +25,7 @@ async function fetchSitePath(path) {
   );
 }
 
-test("offers all three Android apps without a waitlist", async () => {
+test("offers focused shopper ordering on / and dedicated vendor/rider routes without a waitlist", async () => {
   const response = await fetchSitePath("/");
 
   assert.equal(response.status, 200);
@@ -34,9 +34,18 @@ test("offers all three Android apps without a waitlist", async () => {
     /^text\/html\b/i,
   );
   const html = await response.text();
-  for (const id of ["usemarket.store","com.usemarket.usemarketvendor","usemarket.rider"]) assert.ok(html.includes('href="https://play.google.com/store/apps/details?id='+id+'"'));
+  assert.ok(html.includes('href="https://play.google.com/store/apps/details?id=usemarket.store"'));
+  assert.ok(html.includes('href="https://app.usemarket.store"'));
+  assert.ok(html.includes('href="/vendors"'));
+  assert.ok(html.includes('href="/riders"'));
   assert.doesNotMatch(html, /waitlist/i);
   assert.doesNotMatch(html, developmentPreviewMeta);
+
+  const vendorsHtml = await (await fetchSitePath("/vendors")).text();
+  assert.ok(vendorsHtml.includes('href="https://play.google.com/store/apps/details?id=com.usemarket.usemarketvendor"'));
+
+  const ridersHtml = await (await fetchSitePath("/riders")).text();
+  assert.ok(ridersHtml.includes('href="https://play.google.com/store/apps/details?id=usemarket.rider"'));
 });
 
 test("serves robots rules that allow indexing and exclude the waitlist API", async () => {
@@ -59,6 +68,8 @@ test("serves a sitemap with every public site page", async () => {
   assert.match(response.headers.get("content-type") ?? "", /xml/i);
   for (const url of [
     "https://usemarket.store/",
+    "https://usemarket.store/vendors",
+    "https://usemarket.store/riders",
     "https://usemarket.store/terms",
     "https://usemarket.store/terms/customers",
     "https://usemarket.store/terms/vendors",
@@ -71,6 +82,8 @@ test("serves a sitemap with every public site page", async () => {
 test("renders page-specific canonical metadata and organization structured data", async () => {
   const pages = [
     ["/", "https://usemarket.store/"],
+    ["/vendors", "https://usemarket.store/vendors"],
+    ["/riders", "https://usemarket.store/riders"],
     ["/terms", "https://usemarket.store/terms"],
     ["/terms/customers", "https://usemarket.store/terms/customers"],
     ["/terms/vendors", "https://usemarket.store/terms/vendors"],

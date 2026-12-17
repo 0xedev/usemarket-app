@@ -4,11 +4,11 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://usemarket.store"),
   title: {
-    default: "usemarket | Local shopping, delivered",
+    default: "usemarket — Get your Saturday back.",
     template: "%s | usemarket",
   },
   description:
-    "Shop groceries, food, pharmacy essentials and everyday goods from local stores in Ibadan, Akure and Sango Ota. Order your way and get them delivered.",
+    "Fresh market foodstuff and everyday essentials from Ibadan, Akure, and Sango Ota—picked with care and brought to your door, so you never have to fight market heat and traffic again.",
   applicationName: "usemarket",
   alternates: {
     canonical: "/",
@@ -27,15 +27,15 @@ export const metadata: Metadata = {
     siteName: "usemarket",
     locale: "en_NG",
     url: "https://usemarket.store/",
-    title: "usemarket | Local shopping, delivered",
+    title: "usemarket — Get your Saturday back.",
     description:
-      "Shop groceries, food, pharmacy essentials and everyday goods from local stores in Ibadan, Akure and Sango Ota.",
+      "Fresh market foodstuff and everyday essentials from Ibadan, Akure, and Sango Ota—picked with care and brought to your door.",
   },
   twitter: {
     card: "summary",
-    title: "usemarket | Local shopping, delivered",
+    title: "usemarket — Get your Saturday back.",
     description:
-      "Shop groceries, food, pharmacy essentials and everyday goods from local stores in Ibadan, Akure and Sango Ota.",
+      "Fresh market foodstuff and everyday essentials from Ibadan, Akure, and Sango Ota—picked with care and brought to your door.",
   },
   icons: {
     icon: [

@@ -3,6 +3,8 @@ import type { MetadataRoute } from "next";
 const siteUrl = "https://usemarket.store";
 const publicPages = [
   "/",
+  "/vendors",
+  "/riders",
   "/terms",
   "/terms/customers",
   "/terms/vendors",
